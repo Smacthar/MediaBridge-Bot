@@ -1,0 +1,9 @@
+services:
+  mediabridge:
+    build: .
+    container_name: mediabridge
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - ./logs:/app/logs
