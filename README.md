@@ -34,6 +34,7 @@ Atualmente o projeto oferece suporte ao **Instagram Reels**, com arquitetura pre
 - ✅ Detecção automática de links do Instagram Reels
 - ✅ Download de mídia utilizando yt-dlp
 - ✅ Repostagem automática de vídeos diretamente no Discord
+- ✅ Remoção automática da mensagem original
 - ✅ Controle de downloads simultâneos com AsyncIO
 - ✅ Validação automática dos limites de upload do servidor
 - ✅ Sistema de logs detalhados
@@ -256,7 +257,7 @@ Este projeto demonstra experiência prática com:
 
 ### Versão 1.1
 
-- [ ] Remoção automática da mensagem original
+- [X] Remoção automática da mensagem original
 - [ ] Configuração por servidor
 - [ ] Comandos Slash
 - [ ] Configuração avançada via arquivo
