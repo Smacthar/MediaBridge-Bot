@@ -21,7 +21,12 @@ TOKEN = os.getenv("DISCORD_TOKEN")
 if not TOKEN:
     raise RuntimeError("DISCORD_TOKEN não configurado no arquivo .env")
 
-Path("logs").mkdir(exist_ok=True)
+DELETE_ORIGINAL_MESSAGE = (
+    os.getenv(
+        "DELETE_ORIGINAL_MESSAGE",
+        "true"
+    ).lower() == "true"
+)
 
 # Configuração de logs
 
@@ -201,8 +206,8 @@ async def on_message(message: discord.Message):
                         file=discord.File(
                             str(video_path),
                             filename=(
-                                "instagram_reel"
-                                + video_path.suffix
+                                    "instagram_reel"
+                                    + video_path.suffix
                             )
                         ),
                         allowed_mentions=discord.AllowedMentions.none()
@@ -211,6 +216,28 @@ async def on_message(message: discord.Message):
                     logger.info(
                         "Vídeo enviado com sucesso."
                     )
+
+                    if DELETE_ORIGINAL_MESSAGE:
+
+                        try:
+
+                            await message.delete()
+
+                            logger.info(
+                                "Mensagem original removida."
+                            )
+
+                        except discord.Forbidden:
+
+                            logger.warning(
+                                "Sem permissão para apagar mensagens."
+                            )
+
+                        except discord.HTTPException:
+
+                            logger.warning(
+                                "Falha ao apagar mensagem."
+                            )
 
                 except DownloadError:
 
