@@ -122,7 +122,7 @@ Limpeza Automática
 MediaBridge-Bot/
 │
 ├── docs/
-│   └── demo.gif
+│ 
 │
 ├── .github/
 │   └── workflows/
