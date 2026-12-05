@@ -257,9 +257,6 @@ async def on_message(message: discord.Message):
                         allowed_mentions=discord.AllowedMentions.none()
                     )
 
-                    if processing_message:
-                        await processing_message.delete()
-
                     logger.info(
                         "Vídeo enviado com sucesso."
                     )
