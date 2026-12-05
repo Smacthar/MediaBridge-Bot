@@ -6,12 +6,14 @@
 [![Oracle Cloud](https://img.shields.io/badge/Oracle_Cloud-Ready-F80000?style=for-the-badge&logo=oracle&logoColor=white)](https://www.oracle.com/cloud/)
 [![Status](https://img.shields.io/badge/Status-Em%20Desenvolvimento-success?style=for-the-badge)](https://github.com/Smacthar)
 
+O **MediaBridge Bot** é uma solução desenvolvida em Python para integrar plataformas de mídia social ao Discord através
+do compartilhamento automatizado de conteúdo.
 
-O **MediaBridge Bot** é uma solução desenvolvida em Python para integrar plataformas de mídia social ao Discord através do compartilhamento automatizado de conteúdo.
+O projeto detecta automaticamente links compartilhados em canais, processa o conteúdo utilizando uma arquitetura
+assíncrona e republica a mídia diretamente no Discord, proporcionando uma experiência mais fluida para os usuários.
 
-O projeto detecta automaticamente links compartilhados em canais, processa o conteúdo utilizando uma arquitetura assíncrona e republica a mídia diretamente no Discord, proporcionando uma experiência mais fluida para os usuários.
-
-Atualmente o projeto oferece suporte ao **Instagram Reels**, com arquitetura preparada para futuras integrações com **TikTok**, **YouTube Shorts** e outras plataformas.
+Atualmente o projeto oferece suporte ao **Instagram Reels**, com arquitetura preparada para futuras integrações com
+**TikTok**, **YouTube Shorts** e outras plataformas.
 
 ---
 
@@ -258,9 +260,9 @@ Este projeto demonstra experiência prática com:
 ### Versão 1.1
 
 - [X] Remoção automática da mensagem original
-- [ ] Configuração por servidor
-- [ ] Comandos Slash
-- [ ] Configuração avançada via arquivo
+- [x] Configuração por servidor
+- [x] Comandos Slash
+- [X] Configuração avançada via arquivo
 
 ### Versão 2.0
 
@@ -281,11 +283,14 @@ Este projeto demonstra experiência prática com:
 
 ## 🎯 Motivação do Projeto
 
-O MediaBridge Bot foi criado para resolver um problema comum em comunidades do Discord: a necessidade de sair da plataforma para consumir conteúdos compartilhados através de links externos.
+O MediaBridge Bot foi criado para resolver um problema comum em comunidades do Discord: a necessidade de sair da
+plataforma para consumir conteúdos compartilhados através de links externos.
 
-Ao recuperar e republicar automaticamente os vídeos diretamente nos canais, o bot melhora a experiência dos usuários, aumenta o engajamento da comunidade e estabelece uma base sólida para futuras integrações entre plataformas.
+Ao recuperar e republicar automaticamente os vídeos diretamente nos canais, o bot melhora a experiência dos usuários,
+aumenta o engajamento da comunidade e estabelece uma base sólida para futuras integrações entre plataformas.
 
-Além de solucionar um problema real, este projeto também foi desenvolvido como parte do meu portfólio profissional, demonstrando conhecimentos em:
+Além de solucionar um problema real, este projeto também foi desenvolvido como parte do meu portfólio profissional,
+demonstrando conhecimentos em:
 
 - Desenvolvimento Backend com Python
 - Programação Assíncrona
@@ -298,7 +303,17 @@ Além de solucionar um problema real, este projeto também foi desenvolvido como
 - Automação de Processos
 
 ---
+
 ## 📝 Changelog
+
+### v1.1.0
+
+- Adicionados Slash Commands.
+- Adicionada configuração por servidor.
+- Implementado armazenamento persistente em JSON.
+- Implementado controle de permissões para administradores.
+- Adicionada configuração de exclusão automática de mensagens.
+- Adicionada configuração de mensagens de processamento.
 
 ### v1.0.1
 
