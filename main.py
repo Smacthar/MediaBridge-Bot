@@ -371,9 +371,8 @@ async def on_message(message: discord.Message):
     description="Verifica se o MediaBridge Bot está online"
 )
 async def status_command(
-    interaction: discord.Interaction
+        interaction: discord.Interaction
 ):
-
     await interaction.response.send_message(
         "✅ MediaBridge Bot online!"
     )
@@ -387,12 +386,10 @@ async def status_command(
     deletar_mensagem="Ativar ou desativar a exclusão da mensagem original"
 )
 async def config_command(
-    interaction: discord.Interaction,
-    deletar_mensagem: bool
+        interaction: discord.Interaction,
+        deletar_mensagem: bool
 ):
-
     if not interaction.user.guild_permissions.administrator:
-
         await interaction.response.send_message(
             "❌ Você precisa ser administrador para utilizar este comando.",
             ephemeral=True
@@ -437,12 +434,10 @@ async def config_command(
     ativo="Exibir mensagem de processamento"
 )
 async def processamento_command(
-    interaction: discord.Interaction,
-    ativo: bool
+        interaction: discord.Interaction,
+        ativo: bool
 ):
-
     if not interaction.user.guild_permissions.administrator:
-
         await interaction.response.send_message(
             "❌ Você precisa ser administrador para utilizar este comando.",
             ephemeral=True

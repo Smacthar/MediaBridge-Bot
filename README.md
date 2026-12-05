@@ -318,16 +318,10 @@ demonstrando conhecimentos em:
 ### v1.0.1
 
 - Adicionada remoção automática da mensagem original.
-- Configuração via variável de ambiente `DELETE_ORIGINAL_MESSAGE`.
 
 ### v1.0.0
 
-- Suporte ao Instagram Reels.
-- Download automático utilizando yt-dlp.
-- Repostagem automática para Discord.
-- Sistema de logs.
-- Compatibilidade com Docker.
-- Preparado para Oracle Cloud.
+- Primeira versão pública.
 
 ---
 
