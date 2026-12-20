@@ -55,8 +55,6 @@ Atualmente o projeto oferece suporte ao **Instagram Reels**, com arquitetura pre
 
 ### Planejadas para versões futuras
 
-- TikTok
-- YouTube Shorts
 - X (Twitter) Videos
 - Facebook Reels
 - Outras plataformas de mídia social
@@ -121,23 +119,72 @@ Limpeza Automática
 ```text
 MediaBridge-Bot/
 │
-├── docs/
-│ 
-│
 ├── .github/
 │   └── workflows/
+│       └── tests.yml
+│
+├── config/
+│   └── guilds.example.json
+│
+├── providers/
+│   ├── __init__.py
+│   ├── instagram.py
+│   ├── tiktok.py
+│   ├── youtube.py
+│   └── provider_manager.py
+│
+├── utils/
+│   ├── __init__.py
+│   ├── compression.py
+│   ├── downloader.py
+│   ├── exceptions.py
+│   └── limits.py
+│
+├── tests/
+│   ├── __init__.py
+│   ├── test_config.py
+│   ├── test_instagram.py
+│   ├── test_tiktok.py
+│   ├── test_youtube.py
+│   ├── test_provider_manager.py
+│   ├── test_process_media.py
+│   ├── test_on_message.py
+│   ├── test_duplicate_upload.py
+│   ├── test_compression.py
+│   ├── test_limits.py
+│   ├── test_downloader.py
+│   ├── test_downloader_integration.py
+│   ├── test_process_tree.py
+│   ├── test_ffmpeg_process_tree.py
+│   └── test_exceptions.py
 │
 ├── main.py
 ├── requirements.txt
+├── requirements-dev.txt
+├── pytest.ini
 ├── Dockerfile
 ├── docker-compose.yaml
-├── README.md
-├── .gitignore
 ├── .dockerignore
-│
-└── .env
+├── .gitignore
+└── README.md
 ```
+---
+### Organização dos módulos
 
+| Diretório / Arquivo | Responsabilidade |
+|---|---|
+| `main.py` | Inicialização do bot, eventos do Discord, processamento de mensagens e Slash Commands. |
+| `providers/` | Implementações específicas para Instagram, TikTok e YouTube Shorts. |
+| `provider_manager.py` | Identificação das plataformas e seleção dos downloaders. |
+| `utils/compression.py` | Compressão automática de vídeos utilizando FFmpeg e FFprobe. |
+| `utils/downloader.py` | Execução de downloads em processos isolados, com controle de timeout. |
+| `utils/exceptions.py` | Exceções específicas para falhas de download e processamento. |
+| `utils/limits.py` | Limites de tamanho, tempo e concorrência. |
+| `config/` | Configurações individuais dos servidores Discord. |
+| `tests/` | Testes unitários, testes assíncronos e testes de integração. |
+| `.github/workflows/` | Automação de testes utilizando GitHub Actions. |
+| `Dockerfile` | Construção da imagem Docker com Python e FFmpeg. |
+| `docker-compose.yaml` | Configuração do container, volumes persistentes e limites de recursos. |
 ---
 
 ## ⚙️ Instalação
