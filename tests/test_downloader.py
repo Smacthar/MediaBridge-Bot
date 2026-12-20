@@ -158,7 +158,10 @@ def test_download_worker_failure(tmp_path):
     result = connection.send.call_args.args[0]
 
     assert result["success"] is False
+    assert result["type"] == "provider"
     assert "Downloader não encontrado" in result["error"]
+
+    connection.close.assert_called_once()
 
 
 def test_stop_process_force_kill():

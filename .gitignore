@@ -16,3 +16,6 @@ logs/
 # Sistema
 .DS_Store
 Thumbs.db
+
+# Configurações dos servidores
+config/guilds.json

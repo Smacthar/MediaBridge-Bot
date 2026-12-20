@@ -5,13 +5,20 @@
 # Ambiente
 .env
 .env.*
+!.env.example
 
 # Python
 venv/
+.venv/
 __pycache__/
 *.pyc
 *.pyo
 *.pyd
+.pytest_cache/
+.mypy_cache/
+
+# Testes
+tests/
 
 # Logs
 logs/

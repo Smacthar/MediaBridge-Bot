@@ -266,10 +266,12 @@ Este projeto demonstra experiência prática com:
 
 ### Versão 2.0
 
-- [ ] Suporte ao TikTok
-- [ ] Suporte ao YouTube Shorts
-- [ ] Arquitetura multi-plataforma
-- [ ] Sistema de provedores (plugins)
+- [X] Suporte ao TikTok
+- [x] Suporte ao YouTube Shorts
+- [x] Arquitetura multi-plataforma
+- [X] Sistema de provedores (plugins)
+- [X] Compressão automática
+- [X] Testes automatizados
 
 ### Versão 3.0
 
@@ -305,6 +307,19 @@ demonstrando conhecimentos em:
 ---
 
 ## 📝 Changelog
+
+### v2.0.0
+
+- Implementada arquitetura modular baseada em Providers.
+- Adicionado suporte ao TikTok.
+- Adicionado suporte ao YouTube Shorts.
+- Implementada compressão automática com FFmpeg.
+- Implementado downloader isolado com controle de timeout.
+- Adicionado encerramento de processos e subprocessos.
+- Implementadas exceções específicas para downloads.
+- Ampliada a cobertura de testes automatizados.
+- Atualizada a infraestrutura Docker.
+
 
 ### v1.1.0
 

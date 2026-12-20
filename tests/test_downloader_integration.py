@@ -6,7 +6,8 @@ from unittest.mock import patch
 import pytest
 
 from utils.downloader import download_with_timeout
-
+from utils.exceptions import MediaProcessError
+from utils.exceptions import MediaDownloadTimeout
 
 # Simula um download concluído
 
@@ -112,7 +113,7 @@ def test_real_process_timeout(tmp_path):
         start = time.monotonic()
 
         with pytest.raises(
-            TimeoutError,
+            MediaDownloadTimeout,
             match="Download excedeu",
         ):
 
@@ -143,7 +144,7 @@ def test_real_process_failure(tmp_path):
     ):
 
         with pytest.raises(
-            RuntimeError,
+            MediaProcessError,
             match="Falha simulada no download",
         ):
 

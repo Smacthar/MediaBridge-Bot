@@ -29,6 +29,14 @@ from utils.limits import (
     MAX_UPLOAD_MARGIN,
 )
 
+from utils.exceptions import (
+    MediaDownloadError,
+    MediaDownloadTimeout,
+    MediaFileNotFound,
+    MediaProviderError,
+    MediaProcessError,
+)
+
 load_dotenv()
 
 # Configurações
@@ -219,6 +227,8 @@ async def send_error(
 
 # Processamento de mídia
 
+# Processamento de mídia
+
 async def process_media(
     message: discord.Message,
     url: str,
@@ -316,7 +326,7 @@ async def process_media(
 
                 return True
 
-            except asyncio.TimeoutError:
+            except MediaDownloadTimeout:
 
                 logger.warning(
                     "Tempo máximo de download excedido | URL: %s",
@@ -326,6 +336,59 @@ async def process_media(
                 await send_error(
                     message.channel,
                     "⚠️ O download demorou mais que o permitido.",
+                )
+
+            except MediaFileNotFound as error:
+
+                logger.warning(
+                    "Arquivo não encontrado | Provider: %s | Erro: %s",
+                    provider,
+                    error,
+                )
+
+                await send_error(
+                    message.channel,
+                    "⚠️ O vídeo não foi encontrado após o download.",
+                )
+
+            except MediaProviderError as error:
+
+                logger.error(
+                    "Erro no Provider %s: %s",
+                    provider,
+                    error,
+                )
+
+                await send_error(
+                    message.channel,
+                    "⚠️ Não foi possível identificar o processador desse conteúdo.",
+                )
+
+            except MediaProcessError as error:
+
+                logger.error(
+                    "Falha interna no processo de download: %s",
+                    error,
+                )
+
+                await send_error(
+                    message.channel,
+                    "⚠️ Ocorreu uma falha interna ao processar o vídeo.",
+                )
+
+            except MediaDownloadError as error:
+
+                logger.warning(
+                    "Falha no download | Provider: %s | URL: %s | Erro: %s",
+                    provider,
+                    url,
+                    error,
+                )
+
+                await send_error(
+                    message.channel,
+                    "⚠️ Não consegui baixar esse conteúdo. "
+                    "Verifique se ele está público e disponível.",
                 )
 
             except subprocess.TimeoutExpired:
@@ -343,16 +406,14 @@ async def process_media(
             except DownloadError as error:
 
                 logger.warning(
-                    "Falha no download | Provider: %s | URL: %s | Erro: %s",
+                    "Falha direta do yt-dlp | Provider: %s | Erro: %s",
                     provider,
-                    url,
                     error,
                 )
 
                 await send_error(
                     message.channel,
-                    "⚠️ Não consegui acessar esse conteúdo. "
-                    "Verifique se ele é público e está disponível.",
+                    "⚠️ Não consegui acessar esse conteúdo.",
                 )
 
             except (ValueError, FileNotFoundError) as error:

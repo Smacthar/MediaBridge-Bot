@@ -8,6 +8,16 @@ import psutil
 
 from utils.limits import DOWNLOAD_TIMEOUT
 
+from yt_dlp.utils import DownloadError
+
+from utils.exceptions import (
+    MediaDownloadError,
+    MediaDownloadTimeout,
+    MediaFileNotFound,
+    MediaProviderError,
+    MediaProcessError,
+)
+
 
 # Executa o download em um processo isolado
 
@@ -25,7 +35,7 @@ def download_worker(
         downloader = get_downloader(provider)
 
         if downloader is None:
-            raise ValueError(
+            raise MediaProviderError(
                 f"Downloader não encontrado: {provider}"
             )
 
@@ -40,17 +50,37 @@ def download_worker(
             "path": str(video_path),
         })
 
+    except DownloadError as error:
+
+        connection.send({
+            "success": False,
+            "type": "download",
+            "error": str(error),
+        })
+
+    except FileNotFoundError as error:
+
+        connection.send({
+            "success": False,
+            "type": "file_not_found",
+            "error": str(error),
+        })
+
+    except MediaProviderError as error:
+
+        connection.send({
+            "success": False,
+            "type": "provider",
+            "error": str(error),
+        })
+
     except Exception as error:
 
-        try:
-            connection.send({
-                "success": False,
-                "error": str(error),
-                "traceback": traceback.format_exc(),
-            })
-
-        except (BrokenPipeError, OSError):
-            pass
+        connection.send({
+            "success": False,
+            "type": "process",
+            "error": str(error),
+        })
 
     finally:
         connection.close()
@@ -156,7 +186,7 @@ def download_with_timeout(
 
                 stop_process(process)
 
-                raise TimeoutError(
+                raise MediaDownloadTimeout(
                     f"Download excedeu o limite de {timeout} segundos."
                 )
 
@@ -172,16 +202,30 @@ def download_with_timeout(
                     stop_process(process)
 
                 if not result["success"]:
-                    raise RuntimeError(
-                        result["error"]
+
+                    error_type = result.get("type")
+                    error_message = result.get(
+                        "error",
+                        "Falha desconhecida no download."
                     )
+
+                    if error_type == "download":
+                        raise MediaDownloadError(error_message)
+
+                    if error_type == "file_not_found":
+                        raise MediaFileNotFound(error_message)
+
+                    if error_type == "provider":
+                        raise MediaProviderError(error_message)
+
+                    raise MediaProcessError(error_message)
 
                 video_path = Path(
                     result["path"]
                 )
 
                 if not video_path.is_file():
-                    raise FileNotFoundError(
+                    raise MediaFileNotFound(
                         "Arquivo não encontrado após o download."
                     )
 
@@ -192,7 +236,7 @@ def download_with_timeout(
                 if parent_connection.poll():
                     continue
 
-                raise RuntimeError(
+                raise MediaProcessError(
                     "O processo terminou sem retornar um resultado."
                 )
 
