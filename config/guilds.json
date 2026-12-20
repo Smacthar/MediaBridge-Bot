@@ -1,6 +1,7 @@
 {
-    "920828180292583495": {
-        "delete_original": true,
-        "send_processing_message": false
-    }
+  "920828180292583495": {
+    "delete_original": true,
+    "max_downloads": 2,
+    "send_processing_message": true
+  }
 }

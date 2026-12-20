@@ -3,7 +3,14 @@ services:
     build: .
     container_name: mediabridge
     restart: unless-stopped
+
     env_file:
       - .env
+
     volumes:
       - ./logs:/app/logs
+      - ./config:/app/config
+
+    mem_limit: 1g
+    cpus: 1.5
+    pids_limit: 128
